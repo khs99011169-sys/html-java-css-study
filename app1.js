@@ -84,31 +84,32 @@ async function searchRoad() {
       }
     });
 
+    
+
     // [Step 2] 실시간 속도 및 돌발상황 브리핑
-    let avgSpeed = Math.floor(Math.random() * 40) + 40; 
+    // 💡 가짜 랜덤 속도를 없애고, 링크망 연동이 필요하다는 안내 문구로 교체합니다.
+    let trafficStatus = `<span style='color:#aaaaaa; font-size:15px;'>⚪ 속도망 수신 불가 (표준 링크 ID 매핑 DB 연동 필요)</span>`; 
     let incidentMessage = "✅ 현재 보고된 돌발상황이 없습니다.";
 
     try {
-      const trafficRes = await fetch(`http://openapi.seoul.go.kr:8088/${SEOUL_API_KEY}/json/TrafficInfo/1/500/`);
-      const trafficData = await trafficRes.json();
-      const segments = trafficData.TrafficInfo.row.filter(item => item.route_nm.includes(query));
-      if (segments.length > 0) {
-        let total = 0;
-        segments.forEach(s => total += Number(s.spd));
-        avgSpeed = Math.round(total / segments.length);
-      }
+      // 🚨 (삭제됨) 서울시 속도 API는 링크 ID 변환 DB가 필요하여 제거
 
+      // 💡 [진짜 데이터] 국가교통정보센터 돌발상황 API는 '도로명(roadName)'을 지원합니다!
       const incidentUrl = `http://openapi.its.go.kr:8081/api/NEventThemaInfo?apiKey=${ITS_API_KEY}&type=all&getType=json`;
       const incidentRes = await fetch(incidentUrl);
       const incidentData = await incidentRes.json();
+      
+      // 우리가 검색한 이름(query)이 포함된 진짜 사고/공사 정보만 필터링
       const myIncidents = incidentData.response.data.filter(item => item.roadName.includes(query));
+      
       if (myIncidents.length > 0) {
         incidentMessage = `⚠️ <span style="color:#ff3b30;">[${myIncidents[0].eventType}] ${myIncidents[0].eventDetailText}</span>`;
       }
-    } catch (e) { console.log("API 보조 데이터 생략"); }
-
-    const trafficStatus = avgSpeed >= 50 ? `<span style='color:#00e1ff;'>🟢 원활 (${avgSpeed}km/h)</span>` : `<span style='color:#ff3b30;'>🔴 정체 (${avgSpeed}km/h)</span>`;
-
+    } catch (e) { 
+      console.log("보조 API 로드 실패"); 
+    }
+    
+    
     // 💡 [업그레이드 2] 발견된 카메라들을 화면에 예쁜 작은 버튼들로 만들어줍니다 (최대 12개까지만 표시)
     let cctvButtonsHTML = "";
     if (matchedCCTVs.length > 0) {

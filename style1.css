@@ -1,0 +1,200 @@
+/* 기본 초기화 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* 야간 드라이브 감성의 다크 테마 */
+body { 
+  font-family: 'Pretendard', sans-serif; 
+  background-color: #121212; 
+  color: #eeeeee; 
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding-top: 50px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 32px;
+  color: #ff3b30; /* 스포츠카의 강렬한 레드 포인트 */
+  text-shadow: 0 0 10px rgba(255, 59, 48, 0.4);
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #aaaaaa;
+  font-size: 16px;
+}
+
+/* 검색창 영역 */
+.search-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#road-input {
+  flex: 1;
+  padding: 16px;
+  border: 2px solid #333;
+  border-radius: 12px;
+  background-color: #1e1e1e;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+#road-input:focus {
+  border-color: #ff3b30;
+}
+
+/* =========================================
+   검색 버튼: 네온 오로라 젤리 효과
+========================================= */
+#search-btn {
+  padding: 0 30px;
+  font-size: 18px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #ff007a, #7a00ff, #00e1ff, #ff007a);
+  background-size: 300% 100%;
+  animation: waveEffect 3s infinite linear;
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-weight: bold;
+  box-shadow: 
+    5px 5px 15px rgba(0, 0, 0, 0.5),         
+    -3px -3px 10px rgba(255, 255, 255, 0.1),  
+    inset 2px 2px 5px rgba(255, 255, 255, 0.3), 
+    inset -3px -3px 5px rgba(0, 0, 0, 0.5);    
+  transition: transform 0.5s cubic-bezier(0.4, 2.5, 0.3, 1), box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden; 
+}
+
+#search-btn:active {
+  transform: scale(1.05, 0.85); 
+  box-shadow: 
+    inset 5px 5px 10px rgba(0, 0, 0, 0.6),
+    inset -5px -5px 10px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes waveEffect {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* 물결 파동(Ripple) 효과 */
+.jelly-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6); 
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleAnim 0.6s ease-out forwards;
+  pointer-events: none; 
+}
+
+@keyframes rippleAnim {
+  to { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+}
+
+/* =========================================
+   추천 도로명 태그 디자인
+========================================= */
+.suggested-roads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.road-tag {
+  padding: 8px 16px;
+  background-color: #1e1e1e;
+  color: #aaaaaa;
+  border: 1px solid #333;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.road-tag:hover {
+  background-color: #ff3b30;
+  color: white;
+  border-color: #ff3b30;
+  box-shadow: 0 0 10px rgba(255, 59, 48, 0.5);
+}
+
+/* 결과창 뼈대 */
+#result-board {
+  background-color: #1e1e1e;
+  border-radius: 16px;
+  padding: 30px;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.guide-text {
+  color: #666;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* =========================================
+   📢 실시간 뉴스 전광판 스타일
+========================================= */
+.news-ticker {
+  display: flex;
+  align-items: center;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  padding: 8px 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.ticker-title {
+  font-weight: bold;
+  color: #f6d365;
+  margin-right: 15px;
+  white-space: nowrap;
+  z-index: 2;
+  background: #1e1e1e; /* 텍스트 겹침 방지용 */
+  padding-right: 10px;
+}
+
+.ticker-content {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+#notice-text {
+  display: inline-block;
+  color: #eeeeee;
+  padding-left: 100%;
+  animation: ticker-scroll 25s linear infinite; /* 25초 동안 스르륵 흘러감 */
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}

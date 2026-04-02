@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>설명할 시간 없어 어서 타!</title>
+  <link rel="stylesheet" href="style1.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>🏎️ 과속권장 지역 찾기</h1>
+      <p class="subtitle">스트레스 제로, 뻥 뚫린 드라이브 코스 탐지기</p>
+    </header>
+    <div class="news-ticker">
+      <span class="ticker-title">📢 도로 속보</span>
+      <div class="ticker-content">
+        <span id="notice-text">서울시 교통 공지사항을 위성망으로 수신 중입니다...</span>
+      </div>
+    </div>
+    <div class="search-section">
+      <input type="text" id="road-input" placeholder="도로명 검색 (예: 자유로, 강변북로)">
+      <button id="search-btn">ㄱㄱ링 🚀</button>
+    </div>
+    
+    <div class="suggested-roads">
+      <span class="road-tag">올림픽대로</span>
+      <span class="road-tag">강변북로</span>
+      
+      <span class="road-tag">내부순환로</span>
+      <span class="road-tag">동부간선도로</span>
+      <span class="road-tag">서부간선도로</span>
+      <span class="road-tag">북부간선도로</span>
+      <span class="road-tag">강남순환로</span>
+
+      <span class="road-tag">남부순환로</span>
+      <span class="road-tag">양재대로</span>
+      <span class="road-tag">테헤란로</span>
+      <span class="road-tag">종로</span>
+
+      <span class="road-tag">자유로</span>
+      <span class="road-tag">제2자유로</span>
+      <span class="road-tag">수도권제1순환선</span>
+      <span class="road-tag">경부고속도로</span>
+      <span class="road-tag">제2경인고속도로</span>
+    </div>
+
+    <main id="result-board">
+      <p class="guide-text">달리고 싶은 도로를 검색하면, 혼잡도와 카메라 개수를 알려줍니다.</p>
+    </main>
+  </div>
+
+  <script src="app1.js"></script>
+</body>
+</html>

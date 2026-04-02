@@ -9,6 +9,7 @@ const resultBoard = document.querySelector("#result-board");
 const roadTags = document.querySelectorAll(".road-tag");
 const noticeText = document.querySelector("#notice-text"); // 💡 전광판 텍스트 도구 추가!
 
+
 // ==========================================
 // 📢 0. 앱 실행 시 즉시 돌아가는 [실시간 속보] 로직 (XML 파싱 버전)
 // ==========================================
@@ -193,7 +194,7 @@ async function openCCTV() {
 
     for (let i = 0; i < roadTypes.length; i++) {
       const currentType = roadTypes[i];
-      const itsUrl = `http://openapi.its.go.kr:8081/api/NCctvInfo?apiKey=${ITS_API_KEY}&type=${currentType}&cctvType=1&minX=${x-margin}&maxX=${x+margin}&minY=${y-margin}&maxY=${y+margin}&getType=json`;
+      const itsUrl = `https://openapi.its.go.kr:9443/cctvInfo?apiKey=${ITS_API_KEY}&type=${currentType}&cctvType=1&minX=${x-margin}&maxX=${x+margin}&minY=${y-margin}&maxY=${y+margin}&getType=json`;
       
       const response = await fetch(itsUrl);
       const data = await response.json();
